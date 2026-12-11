@@ -224,7 +224,19 @@ header h1{
   font-weight:600;
   color:var(--muted);
 }
-
+  
+.chip-series{
+  display:inline-block;
+  width:fit-content;
+  font-size:.75rem;
+  padding:4px 8px;
+  line-height:1;
+  white-space:nowrap;
+  background:#540b0e;
+  color:white;
+  border-radius:4px;
+  font-weight:600;
+}
 .chip-date,
 .chip-pages,
 .chip-format,
@@ -795,7 +807,7 @@ function cardHTML(b) {
     <img src="${b["CAPA"]?.trim()}" alt="${b.TITLE}">
   </div>
     <div class="card-text">
-      <div class="author">${b.SERIES}</div>
+      <div class="${b.SERIES === '30 antes dos 30' ? 'chip-series' : 'author'}">${b.SERIES || ""}</div>
       <div class="title">${b.TITLE}</div>
       <div class="author">${b.AUTHOR}</div>
       <div class="rating">${ratingStars} ${fav ? `<span class="icon-chip heart" onclick="searchByField('fav','YES')">❤︎</span>` : ``}
