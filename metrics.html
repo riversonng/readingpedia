@@ -1,3 +1,14 @@
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -232,12 +243,8 @@ header h1 span { color: var(--skoob-blue); }
 <div class="main-wrapper">
   <aside class="sidebar">
     <div class="box">
-      <h3>Filtros & Busca</h3>
-      <div class="filter-group">
-        <label>Pesquisa</label>
-        <input id="q" type="search" placeholder="Título ou autor...">
-      </div>
-      
+      <h3>Filtros</h3>
+           
       <div class="filter-group">
         <label>Ano</label>
         <div id="yearGroup" class="btn-group">
@@ -351,7 +358,6 @@ const mesesOrdem = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho
 const state = { 
   data: [], 
   filtered: [], 
-  q:"", 
   year:"", 
   month:"", 
   fav:"", 
@@ -417,7 +423,7 @@ function selectBtnFilter(type, value) {
 }
 
 function applyFilters() {
-  const q = (state.q || "").toLowerCase().trim();
+  const q = state.q.toLowerCase();
   
   state.isFiltered = (
     q !== "" || state.year !== "" || state.month !== "" || 
@@ -425,18 +431,13 @@ function applyFilters() {
   );
 
   state.filtered = state.data.filter(b => 
-    (!q ||
-  (b.TITLE || "").toLowerCase().includes(q) ||
-  (b.AUTHOR || "").toLowerCase().includes(q) ||
-  (b.TAG || "").toLowerCase().includes(q) ||
-  [b.TAG1, b.TAG2, b.TAG3].some(t => (t || "").toLowerCase().includes(q))
-  ) &&
+    (!q || b.TITLE.toLowerCase().includes(q) || b.AUTHOR.toLowerCase().includes(q) || (b.TAG && b.TAG.toLowerCase().includes(q))) &&
     (!state.year || String(b.YEAR) === state.year) &&
     (!state.month || b.MONTH === state.month) &&
     (!state.lang || b.LANGUAGE === state.lang) &&
     (!state.format || b.FORMAT === state.format) &&
     (!state.fav || b.FAV === state.fav) &&
-   (!state.tag || b.TAG1 === state.tag || b.TAG2 === state.tag || b.TAG3 === state.tag || b.SERIES === state.tag)
+    (!state.tag || b.TAG1 === state.tag || b.TAG2 === state.tag || b.TAG3 === state.tag)
   ).sort((a, b) => state.data.indexOf(b) - state.data.indexOf(a));
 
   document.getElementById("paginationBlock").style.display = state.isFiltered ? "none" : "flex";
@@ -523,16 +524,6 @@ function render() {
           <div class="book-details">
             <div class="book-title" title="${b.TITLE}">${b.TITLE}</div>
             <div class="book-author" title="${b.AUTHOR}">${b.AUTHOR}</div>
-            ${b.SERIES === "30 antes dos 30" ? `
-  <div 
-    class="book-genre"
-    style="color:#540b0e; font-weight:800; cursor:pointer;"
-    title="Filtrar série: ${b.SERIES}"
-    onclick="quickFilter('tag','${b.SERIES}')"
-  >
-    ${b.SERIES}
-  </div>
-` : ""}
             <div>
               ${tagsFiltro.map(t => {
                 const corFundo = coresTags[t];
@@ -643,3 +634,6 @@ document.getElementById("themeSelector").addEventListener("change", e => documen
 </script>
 </body>
 </html>
+
+
+
