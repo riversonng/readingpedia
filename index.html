@@ -807,7 +807,13 @@ function cardHTML(b) {
     <img src="${b["CAPA"]?.trim()}" alt="${b.TITLE}">
   </div>
     <div class="card-text">
-      <div class="${b.SERIES === '30 antes dos 30' ? 'chip-series' : 'author'}">${b.SERIES || ""}</div>
+     <div 
+  class="${b.SERIES === '30 antes dos 30' ? 'chip-series' : 'author'}"
+  ${b.SERIES ? `onclick="searchByTag('${b.SERIES}')"` : ""}
+  style="${b.SERIES ? 'cursor:pointer;' : ''}"
+>
+  ${b.SERIES || ""}
+</div>
       <div class="title">${b.TITLE}</div>
       <div class="author">${b.AUTHOR}</div>
       <div class="rating">${ratingStars} ${fav ? `<span class="icon-chip heart" onclick="searchByField('fav','YES')">❤︎</span>` : ``}
