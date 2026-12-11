@@ -19,7 +19,7 @@
       --radius: 8px;
     }
 
-    /* Tema Claro 2: Light Dark Academia */
+    /* 📜 Tema Claro 2: Light Dark Academia */
     [data-theme="light-dark-academia"] {
       --bg: #f4eae1;
       --card: #fcf8f2;
@@ -30,7 +30,7 @@
       --btn-text: #fdfaf7;
     }
 
-    /* Tema Escuro 1: Dark Academia */
+    /* 📚 Tema Escuro 1: Dark Academia */
     [data-theme="dark-academia"] {
       --bg: #1a1412;
       --card: #281e1b;
@@ -41,7 +41,7 @@
       --btn-text: #f4ede4;
     }
 
-    /* Tema Escuro 2: Veludo (Velvet Night) */
+    /* 🍷 Tema Escuro 2: Veludo (Velvet Night) */
     [data-theme="veludo"] {
       --bg: #0f050c;
       --card: #1f0d1a;
@@ -52,7 +52,7 @@
       --btn-text: #ffffff;
     }
 
-    /* Tema Pastel Colorido (Pastel Rainbow) */
+    /* 🌈 Tema Pastel Colorido (Pastel Rainbow) */
     [data-theme="pastel-rainbow"] {
       --bg: #0b0f19;
       --card: #161c2e;
@@ -432,6 +432,20 @@
       padding: 1px;
     }
 
+    .book-series {
+      font-size: 9px;
+      font-weight: 700;
+      color: #540b0e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      padding: 1px;
+    }
+
     .empty-state {
       text-align: center;
       padding: 30px;
@@ -594,7 +608,11 @@
     <!-- Coluna Esquerda: Filtros -->
     <aside class="sidebar">
       <div class="box">
-        <h3>Filtros</h3>
+        <h3>Filtros & Busca</h3>
+        <div class="filter-group">
+          <label>Pesquisa</label>
+          <input id="q" type="search" placeholder="Título ou autor...">
+        </div>
 
         <div class="filter-group">
           <label>Ano</label>
@@ -739,6 +757,7 @@
       lang: "",
       format: "",
       tag: "",
+      series: "",
       currentPage: 1,
       itemsPerPage: 10,
       isFiltered: false
@@ -825,7 +844,8 @@
         state.fav !== "" ||
         state.lang !== "" ||
         state.format !== "" ||
-        state.tag !== ""
+        state.tag !== "" ||
+        state.series !== ""
       );
 
       state.filtered = state.data
@@ -836,7 +856,8 @@
           (!state.lang || b.LANGUAGE === state.lang) &&
           (!state.format || b.FORMAT === state.format) &&
           (!state.fav || b.FAV === state.fav) &&
-          (!state.tag || b.TAG1 === state.tag || b.TAG2 === state.tag || b.TAG3 === state.tag)
+          (!state.tag || b.TAG1 === state.tag || b.TAG2 === state.tag || b.TAG3 === state.tag) &&
+          (!state.series || b.SERIES === state.series)
         )
         .sort((a, b) => state.data.indexOf(b) - state.data.indexOf(a));
 
@@ -925,6 +946,7 @@
                 <div>
                   ${tagsFiltro.map(t => `<span class="book-genre" style="color: ${coresTags[t]};" title="Filtrar tag: ${t}" onclick="quickFilter('tag', '${t}')">${t}</span>`).join("")}
                 </div>
+                ${b.SERIES === "30 antes dos 30" ? `<span class="book-series" title="Filtrar série: ${b.SERIES}" onclick="quickFilter('series', '${b.SERIES}')">${b.SERIES}</span>` : ""}
               </div>
             </div>`;
         });
@@ -1049,6 +1071,7 @@
       selectBtnFilter("format", "");
       selectBtnFilter("fav", "");
       state.tag = "";
+      state.series = "";
 
       applyFilters();
     });
