@@ -578,7 +578,8 @@ function applyFilters() {
     return (!qn ||
       normalize(b.TITLE).includes(qn) ||
       normalize(b.AUTHOR).includes(qn) ||
-      tagsN.some(t=>t.includes(qn)))
+      normalize(b.SERIES).includes(qn) ||
+    tagsN.some(t=>t.includes(qn)))
       && (!state.year || String(b.YEAR) === String(state.year))
       && (!state.month || String(b.MONTH) === String(state.month))
       && (!state.lang || String(b.LANGUAGE) === String(state.lang))
