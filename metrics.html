@@ -425,13 +425,13 @@ function applyFilters() {
   );
 
   state.filtered = state.data.filter(b => 
-    (!q || b.TITLE.toLowerCase().includes(q) || b.AUTHOR.toLowerCase().includes(q) || (b.TAG && b.TAG.toLowerCase().includes(q))) &&
+    (!q || b.TITLE.toLowerCase().includes(q) || b.AUTHOR.toLowerCase().includes(q) || (b.TAG && b.TAG.toLowerCase().includes(q)) || (b.SERIES && b.SERIES.toLowerCase().includes(q))) &&
     (!state.year || String(b.YEAR) === state.year) &&
     (!state.month || b.MONTH === state.month) &&
     (!state.lang || b.LANGUAGE === state.lang) &&
     (!state.format || b.FORMAT === state.format) &&
     (!state.fav || b.FAV === state.fav) &&
-    (!state.tag || b.TAG1 === state.tag || b.TAG2 === state.tag || b.TAG3 === state.tag)
+   (!state.tag || b.TAG1 === state.tag || b.TAG2 === state.tag || b.TAG3 === state.tag || b.SERIES === state.tag)
   ).sort((a, b) => state.data.indexOf(b) - state.data.indexOf(a));
 
   document.getElementById("paginationBlock").style.display = state.isFiltered ? "none" : "flex";
@@ -518,6 +518,16 @@ function render() {
           <div class="book-details">
             <div class="book-title" title="${b.TITLE}">${b.TITLE}</div>
             <div class="book-author" title="${b.AUTHOR}">${b.AUTHOR}</div>
+            ${b.SERIES === "30 antes dos 30" ? `
+  <div 
+    class="book-genre"
+    style="color:#540b0e; font-weight:800; cursor:pointer;"
+    title="Filtrar série: ${b.SERIES}"
+    onclick="quickFilter('tag','${b.SERIES}')"
+  >
+    ${b.SERIES}
+  </div>
+` : ""}
             <div>
               ${tagsFiltro.map(t => {
                 const corFundo = coresTags[t];
