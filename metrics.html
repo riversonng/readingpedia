@@ -417,7 +417,7 @@ function selectBtnFilter(type, value) {
 }
 
 function applyFilters() {
-  const q = state.q.toLowerCase();
+  const q = (state.q || "").toLowerCase().trim();
   
   state.isFiltered = (
     q !== "" || state.year !== "" || state.month !== "" || 
@@ -425,7 +425,12 @@ function applyFilters() {
   );
 
   state.filtered = state.data.filter(b => 
-    (!q || b.TITLE.toLowerCase().includes(q) || b.AUTHOR.toLowerCase().includes(q) || (b.TAG && b.TAG.toLowerCase().includes(q)) || (b.SERIES && b.SERIES.toLowerCase().includes(q))) &&
+    (!q ||
+  (b.TITLE || "").toLowerCase().includes(q) ||
+  (b.AUTHOR || "").toLowerCase().includes(q) ||
+  (b.TAG || "").toLowerCase().includes(q) ||
+  [b.TAG1, b.TAG2, b.TAG3].some(t => (t || "").toLowerCase().includes(q))
+  ) &&
     (!state.year || String(b.YEAR) === state.year) &&
     (!state.month || b.MONTH === state.month) &&
     (!state.lang || b.LANGUAGE === state.lang) &&
