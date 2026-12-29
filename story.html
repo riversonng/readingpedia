@@ -24,10 +24,8 @@ select{width:100%}
 :focus-visible{outline:3px solid #3567d6;outline-offset:2px}
 .controls{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
 .controls select{width:auto}
-.btn-dark{--sw:#2e231d}.theme-dark{--bg:#2e231d;--ink:#efe6d6;--hi:#d8b584;--shelf:#d8b584;--f:"Newsreader"}.btn-light{--sw:#ece2cf}.theme-light{--bg:#ece2cf;--ink:#3b2a1e;--hi:#74482a;--shelf:#74482a;--f:"Newsreader"}.btn-tumblr{--sw:#353238}.theme-tumblr{--bg:#353238;--ink:#f4ecef;--hi:#e9b4c4;--shelf:#e9b4c4;--f:"Bricolage Grotesque"}.btn-pastel{--sw:#f8e4e8}.theme-pastel{--bg:#f8e4e8;--ink:#46374d;--hi:#84486a;--shelf:#84486a;--f:"Bricolage Grotesque"}.btn-crimson{--sw:#f5e8e0}.theme-crimson{--bg:#f5e8e0;--ink:#4a1f30;--hi:#854050;--shelf:#854050;--f:"Newsreader"}.btn-sage{--sw:#d0ddd7}.theme-sage{--bg:#d0ddd7;--ink:#1f372e;--hi:#3d5e50;--shelf:#3d5e50;--f:"Bricolage Grotesque"}.btn-mystic{--sw:#f5eae1}.theme-mystic{--bg:#f5eae1;--ink:#3c2348;--hi:#592e6b;--shelf:#592e6b;--f:"Newsreader"}.btn-nature{--sw:#fdf1db}.theme-nature{--bg:#fdf1db;--ink:#2b3d2e;--hi:#4a6a50;--shelf:#4a6a50;--f:"Bricolage Grotesque"}.btn-sea{--sw:#d6e0ea}.theme-sea{--bg:#d6e0ea;--ink:#1c1d37;--hi:#344e95;--shelf:#344e95;--f:"Bricolage Grotesque"}.btn-sand{--sw:#eed3c2}.theme-sand{--bg:#eed3c2;--ink:#3c2a21;--hi:#6b4f42;--shelf:#6b4f42;--f:"Newsreader"}.btn-gothic{--sw:#4d0f1e}.theme-gothic{--bg:#4d0f1e;--ink:#f7efe6;--hi:#dfc9b4;--shelf:#dfc9b4;--f:"Newsreader"}.btn-newspaper{--sw:#f1eee6}.theme-newspaper{--bg:#f1eee6;--ink:#151515;--hi:#9b111e;--shelf:#9b111e;--f:"Newsreader"}
+.btn-dark{--sw:#2e231d}.theme-dark{--bg:#2e231d;--ink:#efe6d6;--hi:#d8b584;--shelf:#d8b584;--f:"Newsreader"}.btn-light{--sw:#ece2cf}.theme-light{--bg:#ece2cf;--ink:#3b2a1e;--hi:#74482a;--shelf:#74482a;--f:"Newsreader"}.btn-tumblr{--sw:#353238}.theme-tumblr{--bg:#353238;--ink:#f4ecef;--hi:#e9b4c4;--shelf:#e9b4c4;--f:"Bricolage Grotesque"}.btn-pastel{--sw:#13224a}.theme-pastel{--bg:#13224a;--ink:#eef3ff;--hi:#a9c6f5;--shelf:#a9c6f5;--f:"Bricolage Grotesque"}.btn-sage{--sw:#d0ddd7}.theme-sage{--bg:#d0ddd7;--ink:#1f372e;--hi:#3d5e50;--shelf:#3d5e50;--f:"Bricolage Grotesque"}.btn-mystic{--sw:#f5eae1}.theme-mystic{--bg:#f5eae1;--ink:#3c2348;--hi:#592e6b;--shelf:#592e6b;--f:"Newsreader"}.btn-sea{--sw:#d6e0ea}.theme-sea{--bg:#d6e0ea;--ink:#1c1d37;--hi:#344e95;--shelf:#344e95;--f:"Bricolage Grotesque"}.btn-gothic{--sw:#4d0f1e}.theme-gothic{--bg:#4d0f1e;--ink:#f7efe6;--hi:#dfc9b4;--shelf:#dfc9b4;--f:"Newsreader"}.btn-velvet{--sw:#2b0c3b}.theme-velvet{--bg:#2b0c3b;--ink:#f5ecf8;--hi:#d3a6e3;--shelf:#d3a6e3;--f:"Newsreader"}.btn-newspaper{--sw:#f1eee6}.theme-newspaper{--bg:#f1eee6;--ink:#151515;--hi:#9b111e;--shelf:#9b111e;--f:"Newsreader"}
 #story-canvas{width:360px;height:640px;background-color:var(--bg);color:var(--ink);padding:26px 24px 22px;display:flex;flex-direction:column;font-family:var(--f),serif}
-#story-canvas.txt-grid{background-image:linear-gradient(rgba(128,128,128,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(128,128,128,.13) 1px,transparent 1px);background-size:16px 16px}
-#story-canvas.txt-dots{background-image:radial-gradient(rgba(128,128,128,.3) 1.5px,transparent 2px);background-size:14px 14px}
 .header .sub{font-size:15px;color:var(--hi);font-weight:600}
 .header h1{font-size:50px;font-weight:800;line-height:1.15}
 .books-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);row-gap:10px;margin-top:14px;align-content:start;flex:1;min-height:0;overflow:hidden}
@@ -44,7 +42,7 @@ select{width:100%}
 .theme-sidebar label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:5px 0}
 .theme-sidebar input[type=text]{width:140px;padding:5px;font:inherit}.theme-sidebar select{width:140px;padding:5px}
 .theme-btn-group{grid-template-columns:1fr 1fr;margin:0}.theme-btn{font-size:12px;border-left-width:8px;padding:7px}
-.no-stars .stars,.no-heart .fav,.no-shelf .center{text-align:center}
+.no-stars .stars{visibility:hidden}
 
 .cover{position:relative;border:3px solid transparent}
 .is-fav .cover{border-color:var(--hi)}
@@ -84,6 +82,32 @@ select{width:100%}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .theme-sidebar .chips label:has(:checked){background:#1c2333;border-color:#1c2333;color:#fff}
 .chips label:has(:focus-visible){outline:3px solid #3567d6;outline-offset:2px}
+.header{position:relative}
+.header .sub{display:block;line-height:22px;padding-right:56px}
+#displayYear{position:absolute;top:0;right:0;font-size:15px;font-weight:800;line-height:22px;color:var(--hi)}
+.tpl-wrapped #displayYear:not(:empty){background:var(--hi);color:var(--bg);padding:0 9px;border-radius:11px}
+#story-canvas.center{text-align:center}
+.center .header .sub{padding:0 56px}
+.center .stat-box{text-align:center}
+.center .stats-panel{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px}
+#story-canvas.center:not(.tpl-lista):not(.tpl-wrapped) .books-grid{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start}
+.center .book{width:calc(100% / var(--cols,4))}
+.center.tpl-polaroid .book{width:calc((100% - 16px) / 3)}
+.center.tpl-lista .book,.center.tpl-wrapped .book{width:auto;justify-content:center;text-align:center}
+.center.tpl-lista .info,.center.tpl-wrapped .info{flex:0 1 210px}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.tabs button{font:600 14px "Bricolage Grotesque",sans-serif;padding:8px 16px;border-radius:20px;border:1px solid #c5ccd8;background:#fff;color:#1c2333;cursor:pointer}
+.tabs button.active{background:#1c2333;color:#fff}
+#yearPanel{display:none}
+#story-canvas.mode-ano{font-family:var(--f),serif}
+.mode-ano #yearPanel{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-evenly}
+#story-canvas.mode-ano .books-grid,#story-canvas.mode-ano .stats-panel{display:none!important}
+#story-canvas.no-circles>#waves{display:none}
+.y-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px}.y-nums b{display:block;font-size:27px;line-height:1.15;color:var(--hi)}
+.y-chart{display:flex;align-items:flex-end;gap:4px;font-size:10px;text-align:center}.y-chart div{flex:1}.y-chart span{display:block}.y-chart i{display:block;background:var(--hi);border-radius:3px 3px 0 0;margin-bottom:3px}
+.y-top{display:flex;justify-content:space-between;gap:8px;font-size:10px;text-align:center;color:var(--hi)}.y-top .book{width:56px;padding:0}.y-top .cover{width:56px;height:82px}
+.center .y-top{justify-content:center}
+.y-line{font-size:14px;font-weight:800;line-height:17px;max-height:34px;overflow:hidden}.y-line small{display:inline-block;font-weight:400;font-size:11px;margin-right:6px}
 </style>
 
 </head>
@@ -92,10 +116,10 @@ select{width:100%}
 <div class="app-layout">
 <aside class="theme-sidebar">
 <label>Estilo<select id="tpl" onchange="changeTemplate()"><option value="grade">Padrão</option><option value="polaroid">Polaroid</option><option value="lista">Lista</option><option value="wrapped">Retrospectiva</option></select></label>
-<div class="group-title">Paleta</div><div class="theme-btn-group"><button type="button" class="theme-btn btn-dark active" onclick="pickPalette('dark', this)">Dark Academia</button><button type="button" class="theme-btn btn-light" onclick="pickPalette('light', this)">Light Academia</button><button type="button" class="theme-btn btn-tumblr" onclick="pickPalette('tumblr', this)">Tumblr Grunge</button><button type="button" class="theme-btn btn-pastel" onclick="pickPalette('pastel', this)">Tumblr Pastel</button><button type="button" class="theme-btn btn-crimson" onclick="pickPalette('crimson', this)">Soft Crimson</button><button type="button" class="theme-btn btn-sage" onclick="pickPalette('sage', this)">Mellow Greens</button><button type="button" class="theme-btn btn-mystic" onclick="pickPalette('mystic', this)">Modern Mystic</button><button type="button" class="theme-btn btn-nature" onclick="pickPalette('nature', this)">Serene Nature</button><button type="button" class="theme-btn btn-sea" onclick="pickPalette('sea', this)">Calm Sapphire</button><button type="button" class="theme-btn btn-sand" onclick="pickPalette('sand', this)">Sandy Neutrals</button><button type="button" class="theme-btn btn-gothic" onclick="pickPalette('gothic', this)">Gothic Vintage</button><button type="button" class="theme-btn btn-newspaper" onclick="pickPalette('newspaper', this)">Newspaper</button><button type="button" class="theme-btn btn-custom" onclick="pickPalette('custom', this)">Personalizada</button></div>
+<div class="group-title">Paleta</div><div class="theme-btn-group"><button type="button" class="theme-btn btn-dark active" onclick="pickPalette('dark', this)">Dark Academia</button><button type="button" class="theme-btn btn-light" onclick="pickPalette('light', this)">Light Academia</button><button type="button" class="theme-btn btn-tumblr" onclick="pickPalette('tumblr', this)">Tumblr Grunge</button><button type="button" class="theme-btn btn-pastel" onclick="pickPalette('pastel', this)">Tumblr Pastel</button><button type="button" class="theme-btn btn-sage" onclick="pickPalette('sage', this)">Mellow Greens</button><button type="button" class="theme-btn btn-mystic" onclick="pickPalette('mystic', this)">Modern Mystic</button><button type="button" class="theme-btn btn-sea" onclick="pickPalette('sea', this)">Calm Sapphire</button><button type="button" class="theme-btn btn-gothic" onclick="pickPalette('gothic', this)">Gothic Vintage</button><button type="button" class="theme-btn btn-velvet" onclick="pickPalette('velvet', this)">Gothic Velvet</button><button type="button" class="theme-btn btn-newspaper" onclick="pickPalette('newspaper', this)">Newspaper</button><button type="button" class="theme-btn btn-custom" onclick="pickPalette('custom', this)">Personalizada</button></div>
 <div id="custom-colors" hidden><label>Fundo<input type="color" id="c-bg" value="#2e231d" oninput="custom()"></label><label>Texto<input type="color" id="c-ink" value="#efe6d6" oninput="custom()"></label><label>Destaque<input type="color" id="c-hi" value="#d8b584" oninput="custom()"></label></div>
 <details open><summary>Visual</summary>
-<label>Textura<select id="texture-select" onchange="changeTexture(this.value)"><option value="txt-none">Nenhuma</option><option value="txt-grid">Quadriculado</option><option value="txt-dots">Pontilhado</option></select></label>
+<label>Textura<select id="texture-select" onchange="changeTexture(this.value)"><option value="txt-none">Nenhuma</option><option value="dots">Pontilhado</option><option value="grid">Quadriculado</option><option value="check">Xadrez</option><option value="stars">Estrelinhas</option><option value="grain">Papel granulado</option></select></label>
 <label>Fonte<select id="font" onchange="canvasEl().style.fontFamily=this.value;fit()"><option value="">Do tema</option><option value="Newsreader">Serifada</option><option value="Bricolage Grotesque">Moderna</option><option value="Caveat">Manuscrita</option></select></label>
 <label>Colunas<select id="cols" onchange="updateStory()"><option value="4">4</option><option value="3">3</option><option value="5">5</option></select></label>
 <label>Título<input type="text" placeholder="Mês" id="title" oninput="updateStory()"></label>
@@ -103,12 +127,17 @@ select{width:100%}
 <label>Mostrar ano<input type="checkbox" id="showYear" onchange="updateStory()"></label>
 <label>Centralizar<input type="checkbox" onchange="canvasEl().classList.toggle('center',this.checked)"></label>
 <label>Estrelas<input type="checkbox" checked onchange="canvasEl().classList.toggle('no-stars',!this.checked)"></label><label>Coração<input type="checkbox" checked onchange="canvasEl().classList.toggle('no-heart',!this.checked)"></label></details>
-<details><summary>Dados na imagem</summary><div class="theme-btn-group chips"><label>Livros<input type="checkbox" data-s="books" checked onchange="updateStory()"></label><label>Páginas<input type="checkbox" data-s="pages" checked onchange="updateStory()"></label><label>Nota média<input type="checkbox" data-s="avg"  onchange="updateStory()"></label><label>Favoritos<input type="checkbox" data-s="favs"  onchange="updateStory()"></label><label>5 estrelas<input type="checkbox" data-s="five"  onchange="updateStory()"></label><label>Págs. por livro<input type="checkbox" data-s="avgp"  onchange="updateStory()"></label></div></details>
+<details open id="year-data" hidden><summary>Dados do ano</summary>
+<label>Formato<select id="yf" onchange="updateStory()"><option value="">Todos</option><option value="F">Físico</option><option value="K">Kindle</option></select></label><label>Idioma<select id="yl" onchange="updateStory()"><option value="">Todos</option><option value="PT">Português</option><option value="IN">Inglês</option></select></label><label>Favoritos<select id="yv" onchange="updateStory()"><option value="">Todos</option><option value="YES">Só favoritos</option></select></label>
+<div class="theme-btn-group chips"><label>Livros<input type="checkbox" data-y="books" checked onchange="updateStory()"></label><label>Páginas<input type="checkbox" data-y="pages" checked onchange="updateStory()"></label><label>Nota média<input type="checkbox" data-y="avg" checked onchange="updateStory()"></label><label>Favoritos<input type="checkbox" data-y="favs" checked onchange="updateStory()"></label><label>5 estrelas<input type="checkbox" data-y="five" checked onchange="updateStory()"></label><label>Págs. por livro<input type="checkbox" data-y="avgp" checked onchange="updateStory()"></label><label>Gráfico por mês<input type="checkbox" data-y="chart" checked onchange="updateStory()"></label><label>Top 5 livros<input type="checkbox" data-y="top" checked onchange="updateStory()"></label><label>Mês campeão<input type="checkbox" data-y="month" checked onchange="updateStory()"></label><label>Autor mais lido<input type="checkbox" data-y="author" checked onchange="updateStory()"></label><label>Gênero mais lido<input type="checkbox" data-y="genre" checked onchange="updateStory()"></label><label>Maior livro<input type="checkbox" data-y="max" checked onchange="updateStory()"></label><label>Círculos<input type="checkbox" data-y="circles" checked onchange="updateStory()"></label></div></details>
+<details id="month-data"><summary>Dados na imagem</summary><div class="theme-btn-group chips"><label>Livros<input type="checkbox" data-s="books" checked onchange="updateStory()"></label><label>Páginas<input type="checkbox" data-s="pages" checked onchange="updateStory()"></label><label>Nota média<input type="checkbox" data-s="avg"  onchange="updateStory()"></label><label>Favoritos<input type="checkbox" data-s="favs"  onchange="updateStory()"></label><label>5 estrelas<input type="checkbox" data-s="five"  onchange="updateStory()"></label><label>Págs. por livro<input type="checkbox" data-s="avgp"  onchange="updateStory()"></label></div></details>
 </aside>
 <div class="main-content">
-<div class="controls"><select id="selectYear" onchange="updateStory()"></select><select id="selectMonth" onchange="updateStory()"></select><button onclick="downloadImage()">Salvar Capa</button><button onclick="downloadYear()">Exportar Ano</button></div>
+<div class="tabs"><button class="active" onclick="setMode('mes', this)">Mês</button><button onclick="setMode('ano', this)">Retrospectiva do ano</button></div>
+<div class="controls"><select id="selectYear" onchange="updateStory()"></select><select id="selectMonth" onchange="updateStory()"></select><button onclick="downloadImage()">Salvar Capa</button><button id="btnYear" onclick="downloadYear()">Exportar Ano</button></div>
 <div id="canvas-wrapper" class="theme-dark"><div id="story-canvas" class="tpl-grade"><canvas id="waves" width="1080" height="1920"></canvas>
-<div class="header"><span class="sub">Leituras do mês</span><h1 id="displayMonth"></h1></div>
+<div class="header"><span class="sub">Leituras do mês</span><span id="displayYear"></span><h1 id="displayMonth"></h1></div>
+<div id="yearPanel"></div>
 <div id="booksGrid" class="books-grid"></div>
 <div id="statsPanel" class="stats-panel"><div class="stat-box" data-k="books"><div class="stat-val" id="statBooks"></div><div class="stat-lbl">Livros</div></div><div class="stat-box" data-k="pages"><div class="stat-val" id="statPages"></div><div class="stat-lbl">Páginas</div></div><div class="stat-box" data-k="avg"><div class="stat-val" id="s-avg"></div><div class="stat-lbl">Nota média</div></div><div class="stat-box" data-k="favs"><div class="stat-val" id="s-favs"></div><div class="stat-lbl">Favoritos</div></div><div class="stat-box" data-k="five"><div class="stat-val" id="s-five"></div><div class="stat-lbl">5 estrelas</div></div><div class="stat-box" data-k="avgp"><div class="stat-val" id="s-avgp"></div><div class="stat-lbl">Págs. por livro</div></div></div>
 </div></div></div></div>
@@ -152,26 +181,38 @@ function getStars(rating) {
 }
 
 function updateStory() {
+    if (mode === 'ano') return renderYear();
     const year = parseInt(selectYear.value);
     const month = selectMonth.value;
 
-    displayMonth.innerText = (document.getElementById('title').value || month) + (showYear.checked ? ' ' + year : '');
+    displayMonth.innerText = document.getElementById('title').value || month;
+    displayYear.textContent = showYear.checked ? year : '';
 
     currentFiltered = allBooks.filter(b => b.YEAR === year && b.MONTH === month);
 
     renderBooks(pagesOf()[0] || []);
 }
 
-function changeTexture(textureClass) {
-    const canvas = document.getElementById('story-canvas');
-    
-    // Remove todas as possíveis classes de textura anteriores
-    canvas.classList.remove('txt-none', 'txt-grid', 'txt-dots', 'txt-lines-h', 'txt-lines-v', 'txt-waves');
-    
-    // Adiciona a nova classe selecionada
-    if (textureClass !== 'txt-none') {
-        canvas.classList.add(textureClass);
-    }
+// texturas desenhadas como imagem, para saírem iguais na exportação
+function changeTexture(name) {
+    const el = document.getElementById('story-canvas');
+    const size = { dots: 7, grid: 16, check: 24, stars: 34, grain: 90 }[name];
+    if (!size) { el.style.backgroundImage = ''; return; }
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = size * 3;
+    const g = tile.getContext('2d');
+    g.scale(3, 3);
+    g.fillStyle = g.strokeStyle = 'rgba(128,128,128,.28)';
+    g.lineWidth = 1;
+    const line = (a, b, c, d) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
+    if (name === 'dots') { g.beginPath(); g.arc(3.5, 3.5, .8, 0, 7); g.fill(); }
+    if (name === 'grid') line(0, .5, size, .5);
+    if (name === 'grid') line(.5, 0, .5, size);
+    if (name === 'check') { g.globalAlpha = .5; g.fillRect(0, 0, 12, 12); g.fillRect(12, 12, 12, 12); }
+    if (name === 'stars') { g.font = '9px serif'; g.fillText('✦', 4, 11); g.font = '6px serif'; g.fillText('✦', 21, 28); }
+    if (name === 'grain') for (let i = 0; i < 700; i++) g.fillRect(Math.random()*89, Math.random()*89, .8, .8);
+    el.style.backgroundImage = `url(${tile.toDataURL()})`;
+    el.style.backgroundSize = `${size}px ${size}px`;
 }
 
 function renderBooks(list) {
@@ -208,6 +249,13 @@ async function saveMonth(prefix) {
 }
 
 async function downloadImage() {
+    if (mode === 'ano') {
+        const canvas = await html2canvas(canvasEl(), { useCORS: true, scale: 3 });
+        const link = document.createElement('a');
+        link.download = `retrospectiva_${selectYear.value}.png`;
+        link.href = canvas.toDataURL();
+        return link.click();
+    }
     await saveMonth(`story_${selectMonth.value}`);
     updateStory();
 }
@@ -238,6 +286,7 @@ function pagesOf() {
 }
 
 function changeTemplate() {
+    if (mode === 'ano') return updateStory();
     const el = canvasEl(), t = tpl.value;
     Object.keys(PER).forEach(k => el.classList.toggle('tpl-' + k, k === t));
     document.getElementById('cols').disabled = t !== 'grade';
@@ -303,14 +352,12 @@ const CIRCLES = {
     dark: '8b5e3c a4785a 6f7d5c 7a3b3f c9a66b',
     light: 'a9825a c8a27c 8a9474 b5746b d9b98c',
     tumblr: 'e9b4c4 a98bb5 7f95b8 c96f8e d8d0d8',
-    pastel: 'f2a7b8 cdb4e8 a9cdea f6c7a8 b7d9c4',
-    crimson: 'daa2a1 914955 683147 e8b9b0 c98685',
+    pastel: 'a9c6f5 6f8fd0 3f5fa8 cfe0ff 8fb8d8',
     sage: '648e7b a3bfb3 c6a894 e8bfae 8aa89a',
     mystic: '592e6b d7c2ee e4ad75 c07a35 a98ac0',
-    nature: '597b60 96ab88 4f8fa8 a6cbd3 d8b98f',
     sea: '445a79 84a2c9 344e95 72a6b7 a9bbd6',
-    sand: 'a78f7c c5b4a3 d58c89 7f6152 e8b7a0',
     gothic: '8a2038 263f2c dfc9b4 a8495a 6d6a4a',
+    velvet: '6d2a82 9b4d8f d3a6e3 4a1763 b0768f',
     newspaper: '9b111e 151515 8a857c c9c3b5 5c5850'
 };
 
@@ -337,11 +384,8 @@ function drawCircles() {
         [262, 14, 9, 2, .9, 0],
         [-8, 18, 30, 3, .65, 0],
         [372, 250, 34, 4, .75, 0],
-        [-14, 340, 38, 0, .7, 14],
-        [356, 442, 10, 1, .9, 0],
         [-10, 545, 66, 2, .85, 0],
         [48, 632, 24, 3, .85, 0],
-        [368, 640, 62, 4, .7, 22],
         [292, 636, 14, 0, .9, 0],
         [180, 652, 26, 1, .7, 8]
     ];
@@ -355,6 +399,68 @@ function drawCircles() {
     g.globalAlpha = 1;
 }
 document.fonts.ready.then(fit);
+
+let mode = 'mes';
+
+function setMode(value, btn) {
+    mode = value;
+    const year = mode === 'ano';
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('year-data').hidden = !year;
+    document.getElementById('month-data').hidden = year;
+    document.getElementById('tpl').closest('label').hidden = year;
+    selectMonth.hidden = year;
+    document.getElementById('btnYear').hidden = year;
+    document.getElementById('cols').disabled = year;
+    canvasEl().classList.toggle('mode-ano', year);
+    if (year) return updateStory();
+    canvasEl().classList.remove('no-circles');
+    changeTemplate();
+}
+
+function renderYear() {
+    const el = canvasEl(), year = +selectYear.value;
+    const on = k => document.querySelector(`[data-y="${k}"]`).checked;
+    const val = id => document.getElementById(id).value;
+    const l = allBooks.filter(b => b.YEAR === year && (!val('yf') || b.FORMAT === val('yf')) && (!val('yl') || b.LANGUAGE === val('yl')) && (!val('yv') || b.FAV === val('yv')));
+    ['grade','polaroid','lista'].forEach(k => el.classList.remove('tpl-' + k));
+    el.classList.add('tpl-wrapped');
+    el.classList.toggle('no-circles', !on('circles'));
+    const title = val('title');
+    document.querySelector('.sub').textContent = val('call') || 'Retrospectiva do ano';
+    displayMonth.innerText = title || year;
+    displayYear.textContent = title && showYear.checked ? year : '';
+
+    const panel = document.getElementById('yearPanel');
+    const pages = l.map(b => +b.PAGES || 0).filter(Boolean);
+    const total = pages.reduce((a,b) => a + b, 0);
+    const top = a => Object.entries(a.filter(Boolean).reduce((m,x) => (m[x] = (m[x]||0)+1, m), {})).sort((a,b) => b[1]-a[1])[0];
+    const nums = [
+        ['books', l.length, 'livros'], ['pages', total.toLocaleString('pt-BR'), 'páginas'],
+        ['avg', l.length ? (l.reduce((a,b) => a + (+b.RATING||0), 0) / l.length).toFixed(1) : '-', 'nota média'],
+        ['favs', l.filter(b => b.FAV === 'YES').length, 'favoritos'],
+        ['five', l.filter(b => +b.RATING === 5).length, '5 estrelas'],
+        ['avgp', pages.length ? Math.round(total / pages.length) : '-', 'págs. por livro']
+    ].filter(x => on(x[0]));
+    const months = monthsNames.map(m => l.filter(b => b.MONTH === m).length);
+    const max = Math.max(1, ...months);
+    const best = [...l].sort((a,b) => (+b.RATING||0)-(+a.RATING||0) || (b.FAV==='YES')-(a.FAV==='YES')).slice(0, 5);
+    const big = [...l].sort((a,b) => (+b.PAGES||0)-(+a.PAGES||0))[0];
+    const author = top(l.map(b => b.AUTHOR)), genre = top(l.flatMap(b => [b.TAG1,b.TAG2,b.TAG3]));
+    const lines = [
+        ['month', 'Mês campeão', l.length && `${monthsNames[months.indexOf(max)]} (${max})`],
+        ['author', 'Autor mais lido', author && `${author[0]} (${author[1]})`],
+        ['genre', 'Gênero mais lido', genre && `${genre[0]} (${genre[1]})`],
+        ['max', 'Maior livro', big && `${big.TITLE}, ${big.PAGES} p.`]
+    ].filter(x => on(x[0]) && x[2]);
+
+    panel.innerHTML = !l.length ? '<p>Nenhum livro com esses filtros.</p>' :
+        `<div class="y-nums">${nums.map(([,v,t]) => `<div><b>${v}</b>${t}</div>`).join('')}</div>` +
+        (on('chart') ? `<div class="y-chart">${months.map((v,i) => `<div><span>${v || ''}</span><i style="height:${v / max * 46}px"></i>${monthsNames[i][0]}</div>`).join('')}</div>` : '') +
+        (on('top') ? `<div class="y-top">${best.map(b => `<div class="book${b.FAV === 'YES' ? ' is-fav' : ''}"><div class="cover" style="background-image:url('${b.CAPA}')">${b.FAV === 'YES' ? '<span class="heart">❤</span>' : ''}</div><span class="stars">${getStars(b.RATING)}</span></div>`).join('')}</div>` : '') +
+        lines.map(([,t,v]) => `<div class="y-line"><small>${t}</small>${v}</div>`).join('');
+    drawCircles();
+}
 
 init();
 </script>
