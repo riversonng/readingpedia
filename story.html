@@ -6,473 +6,112 @@
 <title>Story de Leituras - Editorial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Orbitron:wght@400;500;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Rubik:wght@700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Orbitron:wght@400;500;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Rubik:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-<style>
-/* ================= 1. RESET & DESIGN SYSTEM ================= */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<style>@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Caveat:wght@600&display=swap");
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Bricolage Grotesque",sans-serif;background:#dfe3ea;color:#1c2333;min-height:100vh;padding:28px 16px}
+.app-layout{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start}
+.theme-sidebar{width:180px;background:#fff;border-radius:14px;padding:18px}
+.theme-sidebar h2,.control-group label{display:block;font-size:14px;margin:0 0 10px}
+.theme-btn-group{display:grid;gap:6px;margin-bottom:22px}
+.theme-btn,select,.controls button{font:600 14px "Bricolage Grotesque",sans-serif;padding:9px 12px;border-radius:8px;border:1px solid #c5ccd8;background:#fff;color:#1c2333;cursor:pointer}
+.theme-btn{text-align:left;border-left:14px solid var(--sw)}
+.theme-btn.active{background:#1c2333;color:#fff}
+select{width:100%}
+:focus-visible{outline:3px solid #3567d6;outline-offset:2px}
+.controls{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
+.controls select{width:auto}
+.btn-dark{--sw:#2e231d}.theme-dark{--bg:#2e231d;--ink:#efe6d6;--hi:#d8b584;--shelf:#d8b584;--f:"Newsreader"}.btn-light{--sw:#ece2cf}.theme-light{--bg:#ece2cf;--ink:#3b2a1e;--hi:#74482a;--shelf:#74482a;--f:"Newsreader"}.btn-tumblr{--sw:#353238}.theme-tumblr{--bg:#353238;--ink:#f4ecef;--hi:#e9b4c4;--shelf:#e9b4c4;--f:"Bricolage Grotesque"}.btn-pastel{--sw:#f8e4e8}.theme-pastel{--bg:#f8e4e8;--ink:#46374d;--hi:#84486a;--shelf:#84486a;--f:"Bricolage Grotesque"}.btn-crimson{--sw:#f5e8e0}.theme-crimson{--bg:#f5e8e0;--ink:#4a1f30;--hi:#854050;--shelf:#854050;--f:"Newsreader"}.btn-sage{--sw:#d0ddd7}.theme-sage{--bg:#d0ddd7;--ink:#1f372e;--hi:#3d5e50;--shelf:#3d5e50;--f:"Bricolage Grotesque"}.btn-mystic{--sw:#f5eae1}.theme-mystic{--bg:#f5eae1;--ink:#3c2348;--hi:#592e6b;--shelf:#592e6b;--f:"Newsreader"}.btn-nature{--sw:#fdf1db}.theme-nature{--bg:#fdf1db;--ink:#2b3d2e;--hi:#4a6a50;--shelf:#4a6a50;--f:"Bricolage Grotesque"}.btn-sea{--sw:#d6e0ea}.theme-sea{--bg:#d6e0ea;--ink:#1c1d37;--hi:#344e95;--shelf:#344e95;--f:"Bricolage Grotesque"}.btn-sand{--sw:#eed3c2}.theme-sand{--bg:#eed3c2;--ink:#3c2a21;--hi:#6b4f42;--shelf:#6b4f42;--f:"Newsreader"}.btn-gothic{--sw:#4d0f1e}.theme-gothic{--bg:#4d0f1e;--ink:#f7efe6;--hi:#dfc9b4;--shelf:#dfc9b4;--f:"Newsreader"}.btn-newspaper{--sw:#f1eee6}.theme-newspaper{--bg:#f1eee6;--ink:#151515;--hi:#9b111e;--shelf:#9b111e;--f:"Newsreader"}
+#story-canvas{width:360px;height:640px;background-color:var(--bg);color:var(--ink);padding:26px 24px 22px;display:flex;flex-direction:column;font-family:var(--f),serif}
+#story-canvas.txt-grid{background-image:linear-gradient(rgba(128,128,128,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(128,128,128,.13) 1px,transparent 1px);background-size:16px 16px}
+#story-canvas.txt-dots{background-image:radial-gradient(rgba(128,128,128,.3) 1.5px,transparent 2px);background-size:14px 14px}
+.header .sub{font-size:15px;color:var(--hi);font-weight:600}
+.header h1{font-size:50px;font-weight:800;line-height:1.15}
+.books-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);row-gap:10px;margin-top:14px;align-content:start;flex:1;min-height:0;overflow:hidden}
+.book{padding:0 5px;text-align:center}
+.cover{height:var(--h,102px);width:var(--w,100%);margin:auto;background:center/cover no-repeat;border-radius:2px 4px 4px 2px}
 
-body {
-    font-family: 'Rubik', sans-serif;
-    background: #f4f1ea;
-    color: #382b22;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 30px 20px;
-    gap: 40px;
-}
+.badge{font-size:11px;height:18px;line-height:18px;color:var(--hi);white-space:nowrap}
+.badge .fav{color:var(--ink);margin-left:2px}
+.stats-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;border-top:2px solid var(--hi);padding-top:10px}
+.stat-box{min-width:0}.stat-box.long{grid-column:1/-1}
+.stat-val{line-height:1.15;font-size:24px;font-weight:800}
+.stat-lbl{font-size:11px}.long .stat-val{font-size:17px}
+.theme-sidebar{width:230px}fieldset{border:0;margin-bottom:16px}legend{font-weight:800;margin-bottom:6px}
+.theme-sidebar label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:5px 0}
+.theme-sidebar input[type=text]{width:140px;padding:5px;font:inherit}.theme-sidebar select{width:140px;padding:5px}
+.theme-btn-group{grid-template-columns:1fr 1fr;margin:0}.theme-btn{font-size:12px;border-left-width:8px;padding:7px}
+.no-stars .stars,.no-heart .fav,.no-shelf .center{text-align:center}
 
-#canvas-wrapper,
-#canvas-wrapper select,
-#canvas-wrapper button,
-.header h1,
-.stat-val {
-    font-family: var(--font-main) !important;
-}
-
-/* ================= 2. CONFIGURAÇÃO DOS TEMAS ================= */
-/* Dark Academia — Verde Floresta / Petróleo */
-.theme-coffee {
-    --bg-dark: #030806;
-    --bg-card: #0f1d1a;
-    --text-light: #d2f5ed;
-    --accent: #2b8a82;
-    --accent-muted: #24464e;
-    --font-main: 'Libre Baskerville', serif;
-}
-/* Rose Gold — Vinho suave, romântico */
-.theme-rosegold {
-    --bg-dark: #2b1a1c;
-    --bg-card: #3f2427;
-    --text-light: #fbe9e7;
-    --accent: #eea2a2;
-    --accent-muted: #9c5e5e;
-    --font-main: 'Garamond', serif;
-}
-/* Roxito — Tons escuros, roxo profundo */
-.theme-Roxito {
-    --bg-dark: #1c1224;
-    --bg-card: #4b3066;
-    --text-light: #ece4f5;
-    --accent: #a97fd4;
-    --accent-muted: #3d2b52;
-    --font-main: 'Poppins', sans-serif;
-}
-/* Jornal Impresso — Preto e branco editorial */
-.theme-newspaper {
-    --bg-dark: #e8e4d8;
-    --bg-card: #f5f2e9;
-    --text-light: #1a1a1a;
-    --accent: #8b0000;
-    --accent-muted: #6b6b6b;
-    --font-main: 'Libre Baskerville', serif;
-}
-/* Rosita — Rosa-claro, delicado */
-.theme-Rosita {
-    --bg-dark: #fdf0f3;
-    --bg-card: #ffffff;
-    --text-light: #4a2c33;
-    --accent: #e8879e;
-    --accent-muted: #f4c6d1;
-    --font-main: 'Cardo', serif;
-}
-
-/* ================= 3. LAYOUT GERAL & SIDEBAR ================= */
-.app-layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
-}
-
-.theme-sidebar {
-    width: 175px;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    padding: 24px 16px;
-    border-radius: 16px;
-    border: 2px solid #e5ded4;
-    position: sticky;
-    top: 30px;
-    gap: 20px;
-}
-
-.theme-sidebar h2 {
-    font-family: 'Rubik', sans-serif;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #a3988c;
-    text-align: center;
-    margin-bottom: 4px;
-}
-
-.theme-btn-group {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-/* ================= 4. BOTÕES & SELETORES 3D ================= */
-.theme-btn {
-    position: relative;
-    display: block;
-    width: 100%;
-    cursor: pointer;
-    outline: none;
-    border: 0;
-    text-decoration: none;
-    font-family: 'Rubik', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 0.72rem;
-    letter-spacing: 0.5px;
-    padding: 0.65em 1em;
-    border-radius: 0.5em;
-    background: var(--btn-light);
-    color: var(--btn-text);
-    border: 1.5px solid var(--btn-border);
-    transform-style: preserve-3d;
-    transition: transform 120ms cubic-bezier(0, 0, 0.58, 1), background 120ms cubic-bezier(0, 0, 0.58, 1);
-}
-
-.theme-btn::before {
-    position: absolute;
-    content: '';
-    width: 100%;
-    height: 100%;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: var(--btn-dark);
-    border-radius: inherit;
-    box-shadow: 0 0 0 1.5px var(--btn-border), 0 0.3em 0 0 var(--btn-shadow);
-    transform: translate3d(0, 0.35em, -1em);
-    transition: transform 120ms cubic-bezier(0, 0, 0.58, 1), box-shadow 120ms cubic-bezier(0, 0, 0.58, 1);
-}
-
-/* Unificação dos estados de Hover e Active para Botões e Selects 3D */
-.theme-btn:hover, 
-.select-3d-wrapper:hover {
-    background: var(--btn-hover);
-    transform: translate(0, 0.12em);
-}
-
-.theme-btn:hover::before, 
-.select-3d-wrapper:hover::before {
-    box-shadow: 0 0 0 1.5px var(--btn-border), 0 0.22em 0 0 var(--btn-shadow);
-    transform: translate3d(0, 0.22em, -1em);
-}
-
-.theme-btn.active {
-    background: var(--btn-hover);
-    transform: translate(0, 0.35em);
-}
-
-.theme-btn.active::before {
-    box-shadow: 0 0 0 1.5px var(--btn-border), 0 0 var(--btn-shadow);
-    transform: translate3d(0, 0, -1em);
-}
-
-/* Mapeamento de Cores dos Botões */
-.btn-coffee {
-    --btn-light: #0f1d1a;   --btn-dark: #2b8a82;   --btn-border: #2b8a82;
-    --btn-shadow: #24464e;  --btn-hover: #24464e;  --btn-text: #d2f5ed;
-}
-.btn-rosegold {
-    --btn-light: #3f2427;   --btn-dark: #e0a89a;   --btn-border: #e0a89a;
-    --btn-shadow: #9c6b5e;  --btn-hover: #9c6b5e;  --btn-text: #fbe9e7;
-}
-.btn-Roxito {
-    --btn-light: #2a1c38;   --btn-dark: #a97fd4;   --btn-border: #a97fd4;
-    --btn-shadow: #3d2b52;  --btn-hover: #3d2b52;  --btn-text: #ece4f5;
-}
-.btn-newspaper {
-    --btn-light: #f5f2e9;   --btn-dark: #8b0000;   --btn-border: #8b0000;
-    --btn-shadow: #6b6b6b;  --btn-hover: #6b6b6b;  --btn-text: #1a1a1a;
-}
-.btn-Rosita {
-    --btn-light: #ffffff;   --btn-dark: #e8879e;   --btn-border: #e8879e;
-    --btn-shadow: #f4c6d1;  --btn-hover: #f4c6d1;  --btn-text: #4a2c33;
-}
-
-/* Customização do Elemento Select 3D */
-.select-3d-wrapper select {
-    width: 100%;
-    height: 100%;
-    background: transparent !important;
-    color: inherit !important;
-    border: none !important;
-    outline: none !important;
-    font-family: 'Rubik', sans-serif !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    font-size: 0.72rem !important;
-    letter-spacing: 0.5px !important;
-    padding: 0 1em !important;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-}
-
-.select-3d-wrapper::after {
-    content: '▼';
-    font-size: 8px;
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: inherit;
-    pointer-events: none;
-    opacity: 0.7;
-}
-
-/* ================= 5. PAINEL DE CONTROLES SUPERIOR ================= */
-.main-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.controls {
-    padding: 12px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.controls select, .controls button {
-    font-family: 'Rubik', sans-serif;
-    font-weight: 500;
-    padding: 8px 14px;
-    border-radius: 6px;
-    border: 1px solid #b18597;
-    background: #fff;
-    color: #382b22;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.controls select:focus, .controls button:hover {
-    background: #ffe3e2;
-}
-
-/* ================= 6. STORY CANVAS & TEXTURAS ================= */
-#canvas-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-#story-canvas {
-    width: 360px;
-    height: 640px;
-    background-color: var(--bg-dark);
-    background-image: var(--bg-texture, none);
-    background-repeat: repeat;
-    background-size: 12px 12px;
-    color: var(--text-light);
-    padding: 35px 25px 25px 25px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-}
-
-/* Classes Utilitárias de Texturas Dinâmicas */
-#story-canvas.txt-grid {
-    background-image: 
-        repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 5%, transparent) 0px, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px, transparent 14px),
-        repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 0px, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px, transparent 14px);
-}
-
-#story-canvas.txt-dots {
-    background-image: radial-gradient(color-mix(in srgb, var(--accent) 10%, transparent) 1.5px, transparent 1.5px);
-    background-size: 14px 14px;
-}
-
-/* ================= 7. COMPONENTES INTERNOS DO CANVAS ================= */
-/* Cabeçalho */
-.header {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.header .sub {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 4px;
-}
-
-.header h1 {
-    font-size: 30px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    line-height: 1.1;
-}
-
-.header .year-badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 300;
-    border-top: 1px solid var(--accent-muted);
-    border-bottom: 1px solid var(--accent-muted);
-    padding: 2px 15px;
-    margin-top: 8px;
-    letter-spacing: 2px;
-}
-
-/* Grid de Livros */
-.books-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px 8px;
-    margin-bottom: auto;
-    padding: 10px 0;
-}
-
-.book {
-    position: relative;
-}
-
-.book img {
-    width: 100%;
-    aspect-ratio: 2/3;
-    object-fit: cover;
-    border-radius: 2px;
-}
-
-/* Badges de Avaliação */
-.badge {
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    background: var(--bg-card);
-    color: gold;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 2px 5px;
-    border-radius: 4px;
-    white-space: nowrap;
-}
-
-.badge .fav {
-    color: #ff2323;
-    font-size: 9px;
-}
-
-/* Painel de Estatísticas */
-.stats-panel {
-    padding-top: 1px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.stat-box {
-    text-align: center;
-}
-
-.stat-val {
-    font-family: 'Cinzel', serif;
-    font-size: 20px;
-    color: var(--text-light);
-    font-weight: bold;
-}
-
-.stat-lbl {
-    font-size: 12px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 2px;
-}
+.cover{position:relative;border:3px solid transparent}
+.is-fav .cover{border-color:var(--hi)}
+.heart{position:absolute;top:-9px;right:-9px;width:25px;height:25px;line-height:23px;text-align:center;border-radius:50%;background:var(--hi);color:var(--bg);border:2px solid var(--bg);font-size:13px}
+.no-heart .heart{display:none}.no-heart .is-fav .cover{border-color:transparent}
+.book .t,.book .au{display:none}
+.books-grid{padding-top:8px}
+.tpl-polaroid .books-grid{grid-template-columns:repeat(3,1fr);gap:14px 8px}
+.tpl-polaroid .book{background:#fff;color:#222;padding:6px 6px 4px;transform:rotate(-3deg);align-self:start}
+.tpl-polaroid .book:nth-child(even){transform:rotate(3deg)}
+.tpl-polaroid .cover{height:118px}
+.tpl-polaroid .badge{color:#b4530a;font-size:14px;height:22px;line-height:22px}
+.tpl-lista .books-grid,.tpl-wrapped .books-grid{display:block}
+.tpl-lista .book,.tpl-wrapped .book{display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:7px;padding:0}
+.tpl-lista .cover,.tpl-wrapped .cover{width:40px;height:56px;flex:none;margin:0}
+.tpl-lista .info,.tpl-wrapped .info{flex:1;min-width:0}
+.tpl-lista .t,.tpl-wrapped .t{display:block;font-size:14px;font-weight:800;line-height:17px;max-height:34px;overflow:hidden}
+.tpl-lista .au{display:block;font-size:11px;height:14px;overflow:hidden}
+.tpl-lista .book{border-bottom:1px solid var(--hi);padding-bottom:5px}
+#story-canvas.tpl-wrapped{position:relative;overflow:hidden;font-family:"Bricolage Grotesque",sans-serif}
+#waves{display:none}
+.tpl-wrapped>#waves{display:block;position:absolute;left:0;top:0;width:360px;height:640px;z-index:0}
+.tpl-wrapped>*{position:relative;z-index:1}
+.tpl-wrapped .header h1{font-size:54px;letter-spacing:-2px;color:var(--hi)}
+.tpl-wrapped .header .sub{color:var(--ink)}
+.tpl-wrapped .books-grid{counter-reset:n}
+.tpl-wrapped .book{counter-increment:n}
+.tpl-wrapped .book:before{content:counter(n);font-size:36px;font-weight:800;width:28px;color:var(--hi)}
+.tpl-wrapped .stats-panel{background:var(--hi);color:var(--bg);padding:10px 14px;border:0;border-radius:18px}
+.tpl-wrapped .stat-val{font-size:32px}
+[hidden]{display:none!important}
+.theme-sidebar details{border-top:1px solid #dfe3ea;padding:10px 0}.theme-sidebar summary{cursor:pointer;font-weight:800;font-size:14px}
+.group-title{font-weight:800;font-size:14px;margin:8px 0 6px}
+.btn-custom{--sw:#8a8f98}
+.theme-sidebar .theme-btn-group{margin-bottom:10px}
+.theme-sidebar .chips label{position:relative;margin:0;justify-content:flex-start;padding:7px;border:1px solid #c5ccd8;border-left-width:8px;border-radius:8px;font-size:12px;font-weight:600;line-height:1.25;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.theme-sidebar .chips label:has(:checked){background:#1c2333;border-color:#1c2333;color:#fff}
+.chips label:has(:focus-visible){outline:3px solid #3567d6;outline-offset:2px}
 </style>
 
 </head>
 
 <body>
-
 <div class="app-layout">
-
-    <!-- COLUNA LATERAL DE TEMAS -->
-    <aside class="theme-sidebar">
-        <h2>Temas</h2>
-        <div class="theme-btn-group">
-            <button class="theme-btn btn-coffee active" onclick="changeTheme('theme-coffee', this)">Coffee</button>
-            <button class="theme-btn btn-rosegold" onclick="changeTheme('theme-rosegold', this)">Rose Gold</button>
-            <button class="theme-btn btn-Roxito" onclick="changeTheme('theme-Roxito', this)">Roxito</button>
-            <button class="theme-btn btn-newspaper" onclick="changeTheme('theme-newspaper', this)">Newspaper</button>
-            <button class="theme-btn btn-Rosita" onclick="changeTheme('theme-Rosita', this)">Rosita</button>
-        </div>
-<div class="control-group" style="width: 100%; max-width: 175px; margin: 0 auto;">
-    <label style="font-family: 'Rubik', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #a3988c; display: block; margin-bottom: 12px; text-align: center; font-weight: 700;">Textura</label>
-    
-    <!-- O container simula o botão 3D e o select fica invisível por cima dele -->
-    <div class="theme-btn select-3d-wrapper" style="padding: 0; height: 32px;">
-        <select id="texture-select" onchange="changeTexture(this.value)">
-            <option value="txt-none">Nenhuma</option>
-            <option value="txt-grid">Quadriculado</option>
-            <option value="txt-dots">Pontilhado</option>
-        </select>
-    </div>
-</div>
-</div>
-    </aside>
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <div class="main-content">
-
-        <div class="controls">
-            <select id="selectYear" onchange="updateStory()"></select>
-            <select id="selectMonth" onchange="updateStory()"></select>
-            <button onclick="downloadImage()">Salvar Capa</button>
-            <button onclick="downloadYear()">Exportar Ano</button>
-        </div>
-
-        <div id="canvas-wrapper" class="theme-coffee">
-            <div id="story-canvas">
-                <div class="header">
-                    <span class="sub">Leituras do mês</span>
-                    <h1 id="displayMonth"></h1>
-                </div>
-
-                <div id="booksGrid" class="books-grid"></div>
-
-                <div id="statsPanel" class="stats-panel">
-                    <div class="stat-box">
-                        <div class="stat-val" id="statBooks">0</div>
-                        <div class="stat-lbl">Livros</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-val" id="statPages">0</div>
-                        <div class="stat-lbl">Páginas</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-</div>
-
+<aside class="theme-sidebar">
+<label>Estilo<select id="tpl" onchange="changeTemplate()"><option value="grade">Padrão</option><option value="polaroid">Polaroid</option><option value="lista">Lista</option><option value="wrapped">Retrospectiva</option></select></label>
+<div class="group-title">Paleta</div><div class="theme-btn-group"><button type="button" class="theme-btn btn-dark active" onclick="pickPalette('dark', this)">Dark Academia</button><button type="button" class="theme-btn btn-light" onclick="pickPalette('light', this)">Light Academia</button><button type="button" class="theme-btn btn-tumblr" onclick="pickPalette('tumblr', this)">Tumblr Grunge</button><button type="button" class="theme-btn btn-pastel" onclick="pickPalette('pastel', this)">Tumblr Pastel</button><button type="button" class="theme-btn btn-crimson" onclick="pickPalette('crimson', this)">Soft Crimson</button><button type="button" class="theme-btn btn-sage" onclick="pickPalette('sage', this)">Mellow Greens</button><button type="button" class="theme-btn btn-mystic" onclick="pickPalette('mystic', this)">Modern Mystic</button><button type="button" class="theme-btn btn-nature" onclick="pickPalette('nature', this)">Serene Nature</button><button type="button" class="theme-btn btn-sea" onclick="pickPalette('sea', this)">Calm Sapphire</button><button type="button" class="theme-btn btn-sand" onclick="pickPalette('sand', this)">Sandy Neutrals</button><button type="button" class="theme-btn btn-gothic" onclick="pickPalette('gothic', this)">Gothic Vintage</button><button type="button" class="theme-btn btn-newspaper" onclick="pickPalette('newspaper', this)">Newspaper</button><button type="button" class="theme-btn btn-custom" onclick="pickPalette('custom', this)">Personalizada</button></div>
+<div id="custom-colors" hidden><label>Fundo<input type="color" id="c-bg" value="#2e231d" oninput="custom()"></label><label>Texto<input type="color" id="c-ink" value="#efe6d6" oninput="custom()"></label><label>Destaque<input type="color" id="c-hi" value="#d8b584" oninput="custom()"></label></div>
+<details open><summary>Visual</summary>
+<label>Textura<select id="texture-select" onchange="changeTexture(this.value)"><option value="txt-none">Nenhuma</option><option value="txt-grid">Quadriculado</option><option value="txt-dots">Pontilhado</option></select></label>
+<label>Fonte<select id="font" onchange="canvasEl().style.fontFamily=this.value;fit()"><option value="">Do tema</option><option value="Newsreader">Serifada</option><option value="Bricolage Grotesque">Moderna</option><option value="Caveat">Manuscrita</option></select></label>
+<label>Colunas<select id="cols" onchange="updateStory()"><option value="4">4</option><option value="3">3</option><option value="5">5</option></select></label>
+<label>Título<input type="text" placeholder="Mês" id="title" oninput="updateStory()"></label>
+<label>Chamada<input type="text" id="call" placeholder="Leituras do mês" oninput="changeTemplate()"></label>
+<label>Mostrar ano<input type="checkbox" id="showYear" onchange="updateStory()"></label>
+<label>Centralizar<input type="checkbox" onchange="canvasEl().classList.toggle('center',this.checked)"></label>
+<label>Estrelas<input type="checkbox" checked onchange="canvasEl().classList.toggle('no-stars',!this.checked)"></label><label>Coração<input type="checkbox" checked onchange="canvasEl().classList.toggle('no-heart',!this.checked)"></label></details>
+<details><summary>Dados na imagem</summary><div class="theme-btn-group chips"><label>Livros<input type="checkbox" data-s="books" checked onchange="updateStory()"></label><label>Páginas<input type="checkbox" data-s="pages" checked onchange="updateStory()"></label><label>Nota média<input type="checkbox" data-s="avg"  onchange="updateStory()"></label><label>Favoritos<input type="checkbox" data-s="favs"  onchange="updateStory()"></label><label>5 estrelas<input type="checkbox" data-s="five"  onchange="updateStory()"></label><label>Págs. por livro<input type="checkbox" data-s="avgp"  onchange="updateStory()"></label></div></details>
+</aside>
+<div class="main-content">
+<div class="controls"><select id="selectYear" onchange="updateStory()"></select><select id="selectMonth" onchange="updateStory()"></select><button onclick="downloadImage()">Salvar Capa</button><button onclick="downloadYear()">Exportar Ano</button></div>
+<div id="canvas-wrapper" class="theme-dark"><div id="story-canvas" class="tpl-grade"><canvas id="waves" width="1080" height="1920"></canvas>
+<div class="header"><span class="sub">Leituras do mês</span><h1 id="displayMonth"></h1></div>
+<div id="booksGrid" class="books-grid"></div>
+<div id="statsPanel" class="stats-panel"><div class="stat-box" data-k="books"><div class="stat-val" id="statBooks"></div><div class="stat-lbl">Livros</div></div><div class="stat-box" data-k="pages"><div class="stat-val" id="statPages"></div><div class="stat-lbl">Páginas</div></div><div class="stat-box" data-k="avg"><div class="stat-val" id="s-avg"></div><div class="stat-lbl">Nota média</div></div><div class="stat-box" data-k="favs"><div class="stat-val" id="s-favs"></div><div class="stat-lbl">Favoritos</div></div><div class="stat-box" data-k="five"><div class="stat-val" id="s-five"></div><div class="stat-lbl">5 estrelas</div></div><div class="stat-box" data-k="avgp"><div class="stat-val" id="s-avgp"></div><div class="stat-lbl">Págs. por livro</div></div></div>
+</div></div></div></div>
 <script>
 let allBooks = [];
 let currentFiltered = [];
@@ -503,12 +142,6 @@ async function init() {
     updateStory();
 }
 
-function changeTheme(themeClass, btnEl) {
-    document.getElementById('canvas-wrapper').className = themeClass;
-
-    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-    btnEl.classList.add('active');
-}
 
 function getStars(rating) {
     const full = Math.floor(rating);
@@ -522,11 +155,11 @@ function updateStory() {
     const year = parseInt(selectYear.value);
     const month = selectMonth.value;
 
-    displayMonth.innerText = month;
+    displayMonth.innerText = (document.getElementById('title').value || month) + (showYear.checked ? ' ' + year : '');
 
     currentFiltered = allBooks.filter(b => b.YEAR === year && b.MONTH === month);
 
-    renderBooks(currentFiltered.slice(0, 12));
+    renderBooks(pagesOf()[0] || []);
 }
 
 function changeTexture(textureClass) {
@@ -546,63 +179,182 @@ function renderBooks(list) {
     let totalPages = 0;
 
     list.forEach(book => {
-        totalPages += book.PAGES;
+        
 
         booksGrid.innerHTML += `
-        <div class="book">
-            <img src="${book.CAPA}" crossorigin="anonymous">
-            <div class="badge">
-                <span>${getStars(book.RATING)}</span>
-                ${book.FAV === 'YES' ? '<span class="fav">❤</span>' : ''}
-            </div>
+        <div class="book${book.FAV === 'YES' ? ' is-fav' : ''}">
+            <div class="cover" style="background-image:url('${book.CAPA}')">${book.FAV === 'YES' ? '<span class="heart">❤</span>' : ''}</div>
+            <div class="info"><div class="t">${book.TITLE}</div><div class="au">${book.AUTHOR}</div><div class="badge"><span class="stars">${getStars(book.RATING)}</span></div></div>
         </div>`;
     });
 
     document.getElementById('statBooks').innerText = currentFiltered.length;
-    document.getElementById('statPages').innerText = totalPages.toLocaleString('pt-BR');
+    document.getElementById('statPages').innerText = currentFiltered.reduce((a,b) => a + (+b.PAGES||0), 0).toLocaleString('pt-BR');
+    extras();
+    drawCircles();
 }
 
-async function downloadImage() {
-    const chunkSize = 12;
-    for (let i = 0; i < currentFiltered.length; i += chunkSize) {
-        renderBooks(currentFiltered.slice(i, i + chunkSize));
-        await new Promise(r => setTimeout(r, 250));
-
-        const canvas = await html2canvas(document.getElementById('story-canvas'), {
-            useCORS: true,
-            scale: 3
-        });
-
+async function saveMonth(prefix) {
+    const parts = pagesOf();
+    for (let i = 0; i < parts.length; i++) {
+        renderBooks(parts[i]);
+        await new Promise(r => setTimeout(r, 300));
+        const canvas = await html2canvas(canvasEl(), { useCORS: true, scale: 3 });
         const link = document.createElement('a');
-        link.download = `story_${selectMonth.value}_p${i/chunkSize + 1}.png`;
+        link.download = `${prefix}_p${i+1}.png`;
         link.href = canvas.toDataURL();
         link.click();
     }
+}
+
+async function downloadImage() {
+    await saveMonth(`story_${selectMonth.value}`);
     updateStory();
 }
 
 async function downloadYear() {
-    const year = parseInt(selectYear.value);
+    const year = parseInt(selectYear.value), before = selectMonth.value;
     for (let m of monthsNames) {
-        const hasBooks = allBooks.some(b => b.YEAR === year && b.MONTH === m);
-        if(!hasBooks) continue;
-
+        if (!allBooks.some(b => b.YEAR === year && b.MONTH === m)) continue;
         selectMonth.value = m;
         updateStory();
-        await new Promise(r => setTimeout(r, 300));
-
-        const canvas = await html2canvas(document.getElementById('story-canvas'), {
-            useCORS: true,
-            scale: 3
-        });
-
-        const link = document.createElement('a');
-        link.download = `story_${year}_${m}.png`;
-        link.href = canvas.toDataURL();
-        link.click();
+        await saveMonth(`story_${year}_${m}`);
     }
+    selectMonth.value = before;
     updateStory();
 }
+
+// quantos livros cada modelo mostra por imagem
+const PER = { grade: 12, polaroid: 6, lista: 6, wrapped: 5 };
+function pagesOf() {
+    const t = tpl.value, n = PER[t];
+    if (t === 'wrapped') {
+        const top = [...currentFiltered].sort((a,b) => (+b.RATING||0)-(+a.RATING||0) || (b.FAV==='YES')-(a.FAV==='YES'));
+        return currentFiltered.length ? [top.slice(0, n)] : [];
+    }
+    const out = [];
+    for (let i = 0; i < currentFiltered.length; i += n) out.push(currentFiltered.slice(i, i + n));
+    return out;
+}
+
+function changeTemplate() {
+    const el = canvasEl(), t = tpl.value;
+    Object.keys(PER).forEach(k => el.classList.toggle('tpl-' + k, k === t));
+    document.getElementById('cols').disabled = t !== 'grade';
+    document.querySelector('.sub').textContent = document.getElementById('call').value || (t === 'wrapped' ? 'Sua retrospectiva: top 5' : 'Leituras do mês');
+    updateStory();
+}
+
+const canvasEl = () => document.getElementById('story-canvas');
+
+function extras() {
+    const l = currentFiltered, n = l.length;
+    const pages = l.map(b => +b.PAGES || 0).filter(Boolean);
+    const c = (k,v) => l.filter(b => b[k] === v).length;
+    const data = {
+        avg: n ? (l.reduce((a,b) => a + (+b.RATING||0), 0)/n).toFixed(1) : '-',
+        favs: c('FAV','YES'), five: l.filter(b => +b.RATING === 5).length,
+        avgp: pages.length ? Math.round(pages.reduce((a,b) => a+b, 0)/pages.length) : '-'
+    };
+    for (const k in data) document.getElementById('s-' + k).textContent = data[k];
+    let any = false;
+    document.querySelectorAll('[data-s]').forEach(i => {
+        document.querySelector(`[data-k="${i.dataset.s}"]`).style.display = i.checked ? '' : 'none';
+        any = any || i.checked;
+    });
+    statsPanel.style.display = any ? '' : 'none';
+    fit();
+}
+
+// ajusta o tamanho das capas ao espaço que sobra
+function fit() {
+    if (tpl.value !== 'grade') { booksGrid.removeAttribute('style'); return; }
+    const g = booksGrid, k = +cols.value, n = g.children.length;
+    g.style.setProperty('--cols', k);
+    if (!n) return;
+    const rows = Math.ceil(n / k);
+    const h = Math.max(20, Math.min((312 / k - 10) * 1.5, (g.clientHeight - (rows-1)*10) / rows - 24));
+    g.style.setProperty('--h', h + 'px');
+    g.style.setProperty('--w', Math.min(312/k - 10, h/1.5) + 'px');
+}
+
+function custom() {
+    const w = document.getElementById('canvas-wrapper');
+    for (const k of ['bg','ink','hi']) w.style.setProperty('--' + k, document.getElementById('c-' + k).value);
+    drawCircles();
+}
+
+function pickPalette(v, btn) {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b === btn));
+    changePalette(v);
+}
+
+function changePalette(v) {
+    const w = document.getElementById('canvas-wrapper');
+    document.getElementById('custom-colors').hidden = v !== 'custom';
+    if (v === 'custom') return custom();
+    w.removeAttribute('style');
+    w.className = 'theme-' + v;
+    drawCircles();
+    fit();
+}
+
+const CIRCLES = {
+    dark: '8b5e3c a4785a 6f7d5c 7a3b3f c9a66b',
+    light: 'a9825a c8a27c 8a9474 b5746b d9b98c',
+    tumblr: 'e9b4c4 a98bb5 7f95b8 c96f8e d8d0d8',
+    pastel: 'f2a7b8 cdb4e8 a9cdea f6c7a8 b7d9c4',
+    crimson: 'daa2a1 914955 683147 e8b9b0 c98685',
+    sage: '648e7b a3bfb3 c6a894 e8bfae 8aa89a',
+    mystic: '592e6b d7c2ee e4ad75 c07a35 a98ac0',
+    nature: '597b60 96ab88 4f8fa8 a6cbd3 d8b98f',
+    sea: '445a79 84a2c9 344e95 72a6b7 a9bbd6',
+    sand: 'a78f7c c5b4a3 d58c89 7f6152 e8b7a0',
+    gothic: '8a2038 263f2c dfc9b4 a8495a 6d6a4a',
+    newspaper: '9b111e 151515 8a857c c9c3b5 5c5850'
+};
+
+function circleColors() {
+    const key = document.getElementById('canvas-wrapper').className.replace('theme-', '');
+    if (document.getElementById('custom-colors').hidden && CIRCLES[key]) return CIRCLES[key].split(' ').map(c => '#' + c);
+    // paleta personalizada: variações das três cores escolhidas
+    const rgb = id => [1,3,5].map(i => parseInt(document.getElementById(id).value.slice(i, i+2), 16));
+    const [bg, ink, hi] = ['c-bg','c-ink','c-hi'].map(rgb);
+    const mix = (a, b, t) => `rgb(${a.map((v,i) => Math.round(v + (b[i]-v)*t))})`;
+    return [mix(hi,bg,0), mix(hi,bg,.45), mix(hi,ink,.5), mix(bg,ink,.35), mix(hi,bg,.7)];
+}
+
+// círculos coloridos da retrospectiva
+function drawCircles() {
+    const g = document.getElementById('waves').getContext('2d');
+    const colors = circleColors();
+    g.setTransform(3, 0, 0, 3, 0, 0);
+    g.clearRect(0, 0, 360, 640);
+    // x, y, raio, cor, opacidade, espessura do anel (0 = preenchido)
+    const circles = [
+        [372, -6, 92, 0, .55, 34],
+        [372, -6, 40, 1, .8, 0],
+        [262, 14, 9, 2, .9, 0],
+        [-8, 18, 30, 3, .65, 0],
+        [372, 250, 34, 4, .75, 0],
+        [-14, 340, 38, 0, .7, 14],
+        [356, 442, 10, 1, .9, 0],
+        [-10, 545, 66, 2, .85, 0],
+        [48, 632, 24, 3, .85, 0],
+        [368, 640, 62, 4, .7, 22],
+        [292, 636, 14, 0, .9, 0],
+        [180, 652, 26, 1, .7, 8]
+    ];
+    for (const [x, y, r, color, alpha, ring] of circles) {
+        g.globalAlpha = alpha;
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        if (ring) { g.lineWidth = ring; g.strokeStyle = colors[color]; g.stroke(); }
+        else { g.fillStyle = colors[color]; g.fill(); }
+    }
+    g.globalAlpha = 1;
+}
+document.fonts.ready.then(fit);
 
 init();
 </script>
